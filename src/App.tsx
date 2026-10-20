@@ -297,6 +297,116 @@ function Labs() {
   );
 }
 
+function OpsIntegrityLabs() {
+  const whatsapp = 'https://wa.me/919306081945';
+  const message = encodeURIComponent(
+    'I would like to book a 15-Min System Consultation for a Real Estate Workflow Integrity Audit.'
+  );
+
+  return (
+    <section className="border-b border-line">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="flex items-baseline justify-between">
+          <Meta>§ 04 — OpsIntegrity Labs</Meta>
+          <Meta>Technical Consultation &amp; Operations Audit</Meta>
+        </div>
+
+        <div className="mt-8 border border-line">
+          <div className="border-b border-line p-8 md:p-10">
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.3em] text-mute">Case 001</span>
+                <h2 className="mt-5 max-w-3xl text-2xl font-semibold leading-tight tracking-tightest text-bright md:text-4xl">
+                  Real Estate Workflow Integrity Audit
+                </h2>
+              </div>
+              <span className="shrink-0 border border-line px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-mute">
+                Field Operations
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 border-b border-line md:grid-cols-3">
+            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+              <Meta>Target Audience</Meta>
+              <p className="mt-4 text-sm leading-relaxed text-mute2">
+                Principal Brokers, Agency Directors &amp; Property Developers
+              </p>
+            </div>
+            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+              <Meta>Operational Leak</Meta>
+              <p className="mt-4 text-sm leading-relaxed text-mute2">
+                Field agents forging site visits, faking attendance logs, and manipulating client no-show reports.
+              </p>
+            </div>
+            <div className="p-8 md:p-10">
+              <Meta>Financial Impact</Meta>
+              <p className="mt-4 text-sm leading-relaxed text-mute2">
+                Bleeding ad budgets on Meta and Google while losing premium commissions.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+              <Meta>The Consultation Framework</Meta>
+              <div className="mt-7 space-y-6">
+                <div>
+                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Vulnerability Mapping</p>
+                  <p className="mt-2 text-sm leading-relaxed text-mute2">
+                    We audit your current mobile reporting structures to identify tracking blindspots.
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Anti-Forgery Systems</p>
+                  <p className="mt-2 text-sm leading-relaxed text-mute2">
+                    Custom engineering of an internal tracking module requiring strict 50m GPS geofencing and live-camera selfie verification, restricting camera roll uploads.
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Transparency Controls</p>
+                  <p className="mt-2 text-sm leading-relaxed text-mute2">
+                    A centralized dashboard for management to verify agent positions, live map markers, and timelines.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-8 md:p-10">
+              <Meta>Project Deliverables &amp; Engagement</Meta>
+              <div className="mt-7 space-y-5">
+                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Discovery Call</span>
+                  <span className="text-sm text-mute2 sm:text-right">15-Minute Operational Review</span>
+                </div>
+                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Turnaround Time</span>
+                  <span className="text-sm text-mute2 sm:text-right">Custom deployment ready in 7 Days</span>
+                </div>
+                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Engagement Investment</span>
+                  <span className="text-sm text-mute2 sm:text-right">₹10,000 based on system scale</span>
+                </div>
+              </div>
+
+              <a
+                href={`${whatsapp}?text=${message}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group mt-10 inline-flex items-center gap-3 border border-line bg-bright px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-bright"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Book a 15-Min System Consultation
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AuditForm() {
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
@@ -320,7 +430,7 @@ function AuditForm() {
     <section id="audit" className="border-b border-line">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="flex items-baseline justify-between">
-          <Meta>§ 04 — Request an Audit</Meta>
+          <Meta>§ 05 — Request an Audit</Meta>
           <Meta>Free · 48h</Meta>
         </div>
 
@@ -427,6 +537,7 @@ export default function App() {
         <Founders />
         <Projects />
         <Labs />
+        <OpsIntegrityLabs />
         <AuditForm />
       </main>
       <Footer />
