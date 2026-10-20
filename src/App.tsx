@@ -297,11 +297,89 @@ function Labs() {
   );
 }
 
+type OpService = { label: string; lines: string[] };
+type OpCase = {
+  idx: string;
+  title: string;
+  tag: string;
+  audience: string;
+  leak: string;
+  impact: string;
+  services: OpService[];
+  deliverables: { label: string; value: string }[];
+  ctaLabel: string;
+  ctaMessage: string;
+};
+
+const OP_CASES: OpCase[] = [
+  {
+    idx: 'Case 001',
+    title: 'Real Estate Workflow Integrity Audit',
+    tag: 'Field Operations',
+    audience: 'Principal Brokers, Agency Directors & Property Developers',
+    leak: 'Field agents forging site visits, faking attendance logs, and manipulating client no-show reports.',
+    impact: 'Bleeding ad budgets on Meta and Google while losing premium commissions.',
+    services: [
+      {
+        label: 'Vulnerability Mapping',
+        lines: ['We audit your current mobile reporting structures to identify tracking blindspots.'],
+      },
+      {
+        label: 'Anti-Forgery Systems',
+        lines: [
+          'Custom engineering of an internal tracking module requiring strict 50m GPS geofencing and live-camera selfie verification, restricting camera roll uploads.',
+        ],
+      },
+      {
+        label: 'Transparency Controls',
+        lines: ['A centralized dashboard for management to verify agent positions, live map markers, and timelines.'],
+      },
+    ],
+    deliverables: [
+      { label: 'Discovery Call', value: '15-Minute Operational Review' },
+      { label: 'Turnaround Time', value: 'Custom deployment ready in 7 Days' },
+      { label: 'Engagement Investment', value: '₹10,000 based on system scale' },
+    ],
+    ctaLabel: 'Book a 15-Min System Consultation',
+    ctaMessage: 'I would like to book a 15-Min System Consultation for a Real Estate Workflow Integrity Audit.',
+  },
+  {
+    idx: 'Case 002',
+    title: 'Food & Beverage (Cafe & Restaurant) Growth Architecture',
+    tag: 'F&B Operations',
+    audience: 'Cafe Founders, Restaurant Chains & Cloud Kitchen Owners',
+    leak: 'High rent traps due to unverified footfall, heavy aggregator commissions, and zero data capture for walk-in dine-in guests.',
+    impact: 'Inflated fixed overheads and zero direct customer retention.',
+    services: [
+      {
+        label: 'Service 01 — Property Scouting & Footfall Analytics',
+        lines: [
+          'The Architecture: Data-backed location analysis replacing traditional broker guesswork.',
+          'Operational Engine: We map local demographic density, competitor proximity metrics, and live footfall patterns to source high-yield properties.',
+          'Financial Guardrail: Ensuring the calculated base rent strictly remains within 12% to 15% of your realistically projected monthly revenue.',
+        ],
+      },
+      {
+        label: 'Service 02 — Automated Table-QR Loyalty & Broadcast Engine',
+        lines: [
+          'The Architecture: A frictionless, direct-to-consumer data-capture pipeline.',
+          'Operational Engine: Custom lightweight loyalty systems that automatically capture and verify the guest\u2019s contact number the moment they scan the table QR.',
+          'Broadcast Automation: Deploying automated WhatsApp pipelines to segment and re-engage past customers with high-intent weekend offers with zero manual labor.',
+        ],
+      },
+    ],
+    deliverables: [
+      { label: 'Discovery Call', value: '15-Minute Location & Retention Review' },
+      { label: 'Turnaround Time', value: '7 to 10 Working Days' },
+      { label: 'Engagement Investment', value: '₹30,000 – ₹45,000 (based on system scale and site scope)' },
+    ],
+    ctaLabel: 'Schedule an F&B Operations Audit',
+    ctaMessage: 'I would like to schedule an F&B Operations Audit via WhatsApp.',
+  },
+];
+
 function OpsIntegrityLabs() {
   const whatsapp = 'https://wa.me/919306081945';
-  const message = encodeURIComponent(
-    'I would like to book a 15-Min System Consultation for a Real Estate Workflow Integrity Audit.'
-  );
 
   return (
     <section className="border-b border-line">
@@ -311,96 +389,83 @@ function OpsIntegrityLabs() {
           <Meta>Technical Consultation &amp; Operations Audit</Meta>
         </div>
 
-        <div className="mt-8 border border-line">
-          <div className="border-b border-line p-8 md:p-10">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-              <div>
-                <span className="text-[11px] uppercase tracking-[0.3em] text-mute">Case 001</span>
-                <h2 className="mt-5 max-w-3xl text-2xl font-semibold leading-tight tracking-tightest text-bright md:text-4xl">
-                  Real Estate Workflow Integrity Audit
-                </h2>
-              </div>
-              <span className="shrink-0 border border-line px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-mute">
-                Field Operations
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 border-b border-line md:grid-cols-3">
-            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
-              <Meta>Target Audience</Meta>
-              <p className="mt-4 text-sm leading-relaxed text-mute2">
-                Principal Brokers, Agency Directors &amp; Property Developers
-              </p>
-            </div>
-            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
-              <Meta>Operational Leak</Meta>
-              <p className="mt-4 text-sm leading-relaxed text-mute2">
-                Field agents forging site visits, faking attendance logs, and manipulating client no-show reports.
-              </p>
-            </div>
-            <div className="p-8 md:p-10">
-              <Meta>Financial Impact</Meta>
-              <p className="mt-4 text-sm leading-relaxed text-mute2">
-                Bleeding ad budgets on Meta and Google while losing premium commissions.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
-              <Meta>The Consultation Framework</Meta>
-              <div className="mt-7 space-y-6">
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Vulnerability Mapping</p>
-                  <p className="mt-2 text-sm leading-relaxed text-mute2">
-                    We audit your current mobile reporting structures to identify tracking blindspots.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Anti-Forgery Systems</p>
-                  <p className="mt-2 text-sm leading-relaxed text-mute2">
-                    Custom engineering of an internal tracking module requiring strict 50m GPS geofencing and live-camera selfie verification, restricting camera roll uploads.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.18em] text-bright">Transparency Controls</p>
-                  <p className="mt-2 text-sm leading-relaxed text-mute2">
-                    A centralized dashboard for management to verify agent positions, live map markers, and timelines.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-8 md:p-10">
-              <Meta>Project Deliverables &amp; Engagement</Meta>
-              <div className="mt-7 space-y-5">
-                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Discovery Call</span>
-                  <span className="text-sm text-mute2 sm:text-right">15-Minute Operational Review</span>
-                </div>
-                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Turnaround Time</span>
-                  <span className="text-sm text-mute2 sm:text-right">Custom deployment ready in 7 Days</span>
-                </div>
-                <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="text-[12px] uppercase tracking-[0.16em] text-mute">Engagement Investment</span>
-                  <span className="text-sm text-mute2 sm:text-right">₹10,000 based on system scale</span>
+        <div className="mt-8 space-y-10">
+          {OP_CASES.map((c) => (
+            <div key={c.idx} className="border border-line">
+              <div className="border-b border-line p-8 md:p-10">
+                <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-[0.3em] text-mute">{c.idx}</span>
+                    <h2 className="mt-5 max-w-3xl text-2xl font-semibold leading-tight tracking-tightest text-bright md:text-4xl">
+                      {c.title}
+                    </h2>
+                  </div>
+                  <span className="shrink-0 border border-line px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-mute">
+                    {c.tag}
+                  </span>
                 </div>
               </div>
 
-              <a
-                href={`${whatsapp}?text=${message}`}
-                target="_blank"
-                rel="noreferrer"
-                className="group mt-10 inline-flex items-center gap-3 border border-line bg-bright px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-bright"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Book a 15-Min System Consultation
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              <div className="grid grid-cols-1 border-b border-line md:grid-cols-3">
+                <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+                  <Meta>Target Audience</Meta>
+                  <p className="mt-4 text-sm leading-relaxed text-mute2">{c.audience}</p>
+                </div>
+                <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+                  <Meta>Operational Leak</Meta>
+                  <p className="mt-4 text-sm leading-relaxed text-mute2">{c.leak}</p>
+                </div>
+                <div className="p-8 md:p-10">
+                  <Meta>Financial Impact</Meta>
+                  <p className="mt-4 text-sm leading-relaxed text-mute2">{c.impact}</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                <div className="border-b border-line p-8 md:border-b-0 md:border-r md:p-10">
+                  <Meta>The Consultation Framework</Meta>
+                  <div className="mt-7 space-y-6">
+                    {c.services.map((s) => (
+                      <div key={s.label}>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-bright">{s.label}</p>
+                        <div className="mt-2 space-y-1.5">
+                          {s.lines.map((line, i) => (
+                            <p key={i} className="text-sm leading-relaxed text-mute2">{line}</p>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-8 md:p-10">
+                  <Meta>Project Deliverables &amp; Engagement</Meta>
+                  <div className="mt-7 space-y-5">
+                    {c.deliverables.map((d) => (
+                      <div
+                        key={d.label}
+                        className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:justify-between sm:gap-6"
+                      >
+                        <span className="text-[12px] uppercase tracking-[0.16em] text-mute">{d.label}</span>
+                        <span className="text-sm text-mute2 sm:text-right">{d.value}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a
+                    href={`${whatsapp}?text=${encodeURIComponent(c.ctaMessage)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-10 inline-flex items-center gap-3 border border-line bg-bright px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-bright"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {c.ctaLabel}
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
