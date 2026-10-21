@@ -406,7 +406,7 @@ const OP_CASES: OpCase[] = [
     deliverables: [
       { label: 'Discovery Call', value: '15-Minute Lead & Booking Review' },
       { label: 'Turnaround Time', value: 'Custom deployment ready in 7 Days' },
-      { label: 'Engagement Investment', value: '₹10,000 based on system scale' },
+      { label: 'Engagement Investment', value: '₹50,000 based on system scale' },
     ],
     ctaLabel: 'Book a Venue Lead Integrity Consultation',
     ctaMessage: 'I would like to book a Venue Lead Integrity Audit consultation via WhatsApp.',
