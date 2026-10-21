@@ -376,6 +376,41 @@ const OP_CASES: OpCase[] = [
     ctaLabel: 'Schedule an F&B Operations Audit',
     ctaMessage: 'I would like to schedule an F&B Operations Audit via WhatsApp.',
   },
+  {
+    idx: 'Case 003',
+    title: 'Banquet & Venue Lead Integrity Audit',
+    tag: 'Venue Operations',
+    audience: 'Banquet Owners, Venue Managers & Wedding Venue Operators',
+    leak: 'Paid enquiries from WedMeGood, WeddingWire and Justdial sit unanswered for hours, while booking dates are tracked in paper registers and phone memory.',
+    impact: 'Paid leads go cold before the first reply, and overlapping bookings lead to disputes, refunds and damaged reputation.',
+    services: [
+      {
+        label: 'Service 01 — Response-Time Audit',
+        lines: [
+          'We send test enquiries through your live listings and time every reply. You get a clear report of how long leads wait and where they are being lost.',
+        ],
+      },
+      {
+        label: 'Service 02 — Booking Integrity Review',
+        lines: [
+          'We review how dates, holds and token payments are recorded, and find the gaps where a double booking can happen. You get a short fix list, ranked by risk.',
+        ],
+      },
+      {
+        label: 'Service 03 — Instant-Response & Booking Protection System',
+        lines: [
+          'We set up automatic WhatsApp replies to every new enquiry, with live availability checks and a calendar that blocks a date once a token is recorded. Your team stays in control; the system handles speed and safety.',
+        ],
+      },
+    ],
+    deliverables: [
+      { label: 'Discovery Call', value: '15-Minute Lead & Booking Review' },
+      { label: 'Turnaround Time', value: 'Custom deployment ready in 7 Days' },
+      { label: 'Engagement Investment', value: '₹10,000 based on system scale' },
+    ],
+    ctaLabel: 'Book a Venue Lead Integrity Consultation',
+    ctaMessage: 'I would like to book a Venue Lead Integrity Audit consultation via WhatsApp.',
+  },
 ];
 
 function OpsIntegrityLabs() {
