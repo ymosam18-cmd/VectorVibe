@@ -367,6 +367,16 @@ const OP_CASES: OpCase[] = [
           'Broadcast Automation: Deploying automated WhatsApp pipelines to segment and re-engage past customers with high-intent weekend offers with zero manual labor.',
         ],
       },
+      {
+        label: 'Service 03 — QR Digital Menu Platform',
+        lines: [
+          'The Problem: Restaurants and cafés reprint paper menus every time a price changes or a dish goes off the list. That costs money, and customers often see outdated prices.',
+          'What We Build: A mobile-friendly digital menu that customers open by scanning a QR code at the table, plus a private dashboard where the owner manages everything without any technical help.',
+          'Customer-Facing Menu: Category tabs and a search bar to find dishes quickly, dish cards with photo, short description and price, tap-to-open dish popup with a larger photo and full description, Veg / Non-Veg badges on every dish, branded header with the café’s logo, name and tagline, and a footer note that prices are indicative. No login or app download needed for customers.',
+          'Owner Dashboard: Secure owner login (email and password), add / edit and organise dishes and categories with photos, prices and descriptions, branding settings for café name, tagline and logo, preview the public menu before changes go live, and a built-in QR code generator and print page designed so the printed QR stays the same even when the menu changes.',
+          'Why It Works: Prices and dishes update in about a minute from a phone, one QR printed once with no reprinting, a photo-led menu that is quick to browse on a phone, and a clear separation between the public menu and the owner-only admin area.',
+        ],
+      },
     ],
     deliverables: [
       { label: 'Discovery Call', value: '15-Minute Location & Retention Review' },
