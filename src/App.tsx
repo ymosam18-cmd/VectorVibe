@@ -22,6 +22,26 @@ import {
 const HERO_IMAGE =
   'https://images.pexels.com/photos/34734528/pexels-photo-34734528.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
 const WHATSAPP = 'https://wa.me/919306081945';
+const MAX_NAME_LENGTH = 80;
+const MAX_URL_LENGTH = 300;
+const SUBMIT_COOLDOWN_MS = 30_000;
+
+function sanitizeFormText(value: string, maxLength: number) {
+  return value.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLength);
+}
+
+function sanitizeWebsiteUrl(value: string) {
+  const cleaned = sanitizeFormText(value, MAX_URL_LENGTH);
+  if (!cleaned || value.length > MAX_URL_LENGTH) return null;
+
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
 
 const FOUNDERS = [
   {
@@ -279,7 +299,7 @@ function About() {
               <p className="founder-role">{founder.role}</p>
               <p className="founder-bio">{founder.bio}</p>
               <div className="tag-list">{founder.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <a href={founder.link} target="_blank" rel="noreferrer" className="card-link">View profile <ArrowUpRight size={15} /></a>
+              <a href={founder.link} target="_blank" rel="noopener noreferrer" className="card-link">View profile <ArrowUpRight size={15} /></a>
             </article>
           );
         })}
@@ -310,7 +330,7 @@ function Projects() {
       <div className="section-intro-row"><h2>Built to be <span>remembered.</span></h2><p>Digital homes for people and teams doing meaningful work.</p></div>
       <div className="project-grid">
         {PROJECTS.map((project) => (
-          <a className="project-card" key={project.number} href={project.href} target="_blank" rel="noreferrer">
+          <a className="project-card" key={project.number} href={project.href} target="_blank" rel="noopener noreferrer">
             <ProjectWindow accent={project.accent} number={project.stat} />
             <div className="project-card-bottom"><div><span className="project-number">{project.number}</span><h3>{project.title}</h3><p>{project.description}</p></div><div className="project-type">{project.type}<ArrowUpRight size={17} /></div></div>
           </a>
@@ -340,7 +360,7 @@ function ConceptLabs() {
       <div className="section-intro-row"><h2>Ideas in <span>motion.</span></h2><p>Small experiments that keep our tools sharp and our thinking elastic.</p></div>
       <div className="labs-grid">
         {CONCEPT_LABS.map((lab) => (
-          <a className="lab-card" key={lab.number} href={lab.href} target="_blank" rel="noreferrer">
+          <a className="lab-card" key={lab.number} href={lab.href} target="_blank" rel="noopener noreferrer">
             <LabVisual kind={lab.visual} />
             <div className="lab-card-content"><div className="card-top"><span>{lab.number}</span><span>{lab.tag}</span></div><h3>{lab.title}</h3><p>{lab.description}</p><span className="card-link">Open experiment <ExternalLink size={14} /></span></div>
           </a>
@@ -368,7 +388,7 @@ function OpsIntegrityLabs() {
           <div className="ops-detail-heading"><div><span className="ops-case-number">{currentCase.number}</span><h3>{currentCase.title}</h3></div><span className="case-tag">{currentCase.tag}</span></div>
           <div className="ops-scanline" />
           <div className="ops-facts"><div><Eyebrow>Target audience</Eyebrow><p>{currentCase.audience}</p></div><div><Eyebrow>Operational leak</Eyebrow><p>{currentCase.leak}</p></div><div><Eyebrow>Financial impact</Eyebrow><p>{currentCase.impact}</p></div></div>
-          <div className="ops-bottom"><div className="ops-services"><Eyebrow>Consultation framework</Eyebrow><div className="service-list">{currentCase.services.map((service, index) => <div className="service-item" key={service}><span>0{index + 1}</span><p>{service}</p></div>)}</div></div><div className="ops-deliverables"><Eyebrow>Engagement</Eyebrow>{currentCase.deliverables.map((item) => <div className="deliverable" key={item.label}><span>{item.label}</span><strong>{item.value}</strong></div>)}<a className="button button-pink" href={`${WHATSAPP}?text=${encodeURIComponent(currentCase.message)}`} target="_blank" rel="noreferrer">Book a consultation <MessageCircle size={16} /></a></div></div>
+          <div className="ops-bottom"><div className="ops-services"><Eyebrow>Consultation framework</Eyebrow><div className="service-list">{currentCase.services.map((service, index) => <div className="service-item" key={service}><span>0{index + 1}</span><p>{service}</p></div>)}</div></div><div className="ops-deliverables"><Eyebrow>Engagement</Eyebrow>{currentCase.deliverables.map((item) => <div className="deliverable" key={item.label}><span>{item.label}</span><strong>{item.value}</strong></div>)}<a className="button button-pink" href={`${WHATSAPP}?text=${encodeURIComponent(currentCase.message)}`} target="_blank" rel="noopener noreferrer">Book a consultation <MessageCircle size={16} /></a></div></div>
         </article>
       </div>
     </section>
@@ -379,23 +399,83 @@ function Contact() {
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSubmittedAt, setLastSubmittedAt] = useState<number | null>(null);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() && !url.trim()) return;
-    const message = `New audit request —\nName: ${name || '—'}\nWebsite: ${url || '—'}`;
+    const now = Date.now();
+    const cleanedName = sanitizeFormText(name, MAX_NAME_LENGTH);
+    const cleanedUrl = url.trim() ? sanitizeWebsiteUrl(url) : '';
+
+    if (honeypot.trim()) return;
+    if (lastSubmittedAt !== null && now - lastSubmittedAt < SUBMIT_COOLDOWN_MS) {
+      setError('Please wait a moment before sending another request.');
+      return;
+    }
+    if (url.trim() && !cleanedUrl) {
+      setError('Please enter a valid HTTP or HTTPS website link.');
+      return;
+    }
+    if (!cleanedName && !cleanedUrl) {
+      setError('Please enter your name or business website.');
+      return;
+    }
+
+    const message = `New audit request —\nName: ${cleanedName || '—'}\nWebsite: ${cleanedUrl || '—'}`;
     window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    setError('');
     setSent(true);
+    setLastSubmittedAt(now);
   };
   return (
     <section className="section contact-section" id="contact">
       <div className="contact-heading"><Eyebrow>05 — Make something matter</Eyebrow><h2>Have a good<br /><span>problem?</span></h2><a href="mailto:vectorvibe101@gmail.com" className="contact-email">vectorvibe101@gmail.com <ArrowUpRight size={19} /></a></div>
-      <form className="audit-form" onSubmit={submit}><p>Tell us where things are stuck. We’ll come back with a clear next step, not a sales deck.</p><label><span>Your name</span><input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Jane Doe" /></label><label><span>Business website</span><input type="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://yourcompany.com" /></label><button className="button button-outline" type="submit">{sent ? <><Check size={16} /> Opening WhatsApp</> : <>Request a free audit <ArrowUpRight size={16} /></>}</button></form>
+      <form className="audit-form" onSubmit={submit}>
+        <p>Tell us where things are stuck. We’ll come back with a clear next step, not a sales deck.</p>
+        <label>
+          <span>Your name</span>
+          <input
+            type="text"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Jane Doe"
+            autoComplete="name"
+            maxLength={MAX_NAME_LENGTH}
+          />
+        </label>
+        <label>
+          <span>Business website</span>
+          <input
+            type="url"
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+            placeholder="https://yourcompany.com"
+            autoComplete="url"
+            maxLength={MAX_URL_LENGTH}
+          />
+        </label>
+        <label className="honeypot" aria-hidden="true">
+          <span>Company</span>
+          <input
+            type="text"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+        {error && <p className="form-message" role="alert">{error}</p>}
+        <button className="button button-outline" type="submit">
+          {sent ? <><Check size={16} /> Opening WhatsApp</> : <>Request a free audit <ArrowUpRight size={16} /></>}
+        </button>
+      </form>
     </section>
   );
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-top"><BrandMark /><p>Websites &amp; Business Building<br />New Delhi, India</p><div className="footer-socials"><a href="https://github.com/ymosam18-cmd" target="_blank" rel="noreferrer"><Github size={17} /></a><a href="https://www.linkedin.com/in/himanshurathore01/" target="_blank" rel="noreferrer"><Linkedin size={17} /></a><a href="mailto:vectorvibe101@gmail.com"><Mail size={17} /></a></div></div><div className="footer-bottom"><span>© 2026 VectorVibe</span><span>Built with intention — no templates</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div></footer>;
+  return <footer className="site-footer"><div className="footer-top"><BrandMark /><p>Websites &amp; Business Building<br />New Delhi, India</p><div className="footer-socials"><a href="https://github.com/ymosam18-cmd" target="_blank" rel="noopener noreferrer"><Github size={17} /></a><a href="https://www.linkedin.com/in/himanshurathore01/" target="_blank" rel="noopener noreferrer"><Linkedin size={17} /></a><a href="mailto:vectorvibe101@gmail.com"><Mail size={17} /></a></div></div><div className="footer-bottom"><span>© 2026 VectorVibe</span><span>Built with intention — no templates</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div></footer>;
 }
 
 export default function App() {
