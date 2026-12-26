@@ -3,22 +3,29 @@
 ## Product intent & audience
 
 - Digital agency portfolio site ("VectorVibe") focused on websites and business building; targets potential clients evaluating the agency.
+- Sections include: hero, projects showcase, "Concept Labs", and "OpsIntegrity Labs" (case-study style work).
 
 ## Brand personality & voice
 
-- Minimalist aesthetic aligned with the site's positioning; brand name "VectorVibe" with tagline "Websites & Business Building" (brand uses pipe separator: `VectorVibe | Websites & Business Building`).
+- Brand name "VectorVibe" with tagline "Websites & Business Building" (brand uses pipe separator: `VectorVibe | Websites & Business Building`).
+- Studio identity: dark, editorial, cinematic — bold and experimental rather than corporate.
 
 ## Visual design & UX direction
 
-- Prioritize clean, non-cookie-cutter design with production-grade polish.
-- Built with Vite + React, JSX, Tailwind CSS, lucide-react icons.
+- Full-site dark editorial look: black background with hot-pink accent color (from a user-provided reference design), replacing an earlier monochrome developer-directory style.
+- Vertical navigation; cinematic hero with orbiting portrait visual.
+- Animated project showcases: projects use animated mockup previews; Concept Labs cards feature continuously moving visual systems; OpsIntegrity Labs has animated "scanning" details with selectable case studies.
+- Responsive layouts across breakpoints; production-grade polish, non-cookie-cutter.
 
 ## Decisions, constraints & rationale
 
-- Tab title set to "VectorVibe | Websites & Business Building" (replacing "minimalist digital agency portfolio"); no other code overrides the document title, so it applies globally.
-- Spelling/branding quirk to preserve: "Buisness" as the user wrote it — but the assistant normalized to "Business"; if the user corrects it back, prefer the user's exact spelling.
+- Rebuilt the entire site's presentation around the user-supplied reference (black + hot-pink editorial studio aesthetic) while keeping existing project and audit content.
+- Tab title is "VectorVibe | Websites & Business Building"; no other code overrides the document title, so it applies globally.
+- Spelling quirk: user once wrote "Buisness"; normalized to "Business" — prefer the user's exact spelling if corrected back.
+- Stack per `.bolt/prompt`: Vite + React, JSX, Tailwind, lucide-react, `@/` alias; no extra UI/icon packages added.
 
 ## Open questions & assumptions
 
-- Assumed the pipe-separated title format is intended site-wide branding; no favicon or meta description updates were requested yet.
+- Assumed the pipe-separated title format is intended site-wide branding; favicon and meta description not yet updated.
 - Whether other branding surfaces (logo, footer, og:title) should match the new name is unconfirmed.
+- Exact pink shade and motion timing are inferred from the reference image; user hasn't confirmed specific values.
