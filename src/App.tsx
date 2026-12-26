@@ -362,7 +362,7 @@ function OpsIntegrityLabs() {
           {OPS_CASES.map((item, index) => (
             <button className={`ops-case-tab${activeCase === index ? ' is-active' : ''}`} key={item.number} onClick={() => setActiveCase(index)}><span>{item.number}</span><strong>{item.title}</strong><ChevronDown size={17} /></button>
           ))}
-          <div className="ops-mark"><Zap size={20} /><span>OPSI<br />NTEGRITY</span></div>
+          <div className="ops-mark"><Zap size={20} /><span>OPS<br />INTEGRITY</span></div>
         </div>
         <article className="ops-detail" key={currentCase.number}>
           <div className="ops-detail-heading"><div><span className="ops-case-number">{currentCase.number}</span><h3>{currentCase.title}</h3></div><span className="case-tag">{currentCase.tag}</span></div>
