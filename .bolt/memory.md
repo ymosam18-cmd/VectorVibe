@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Digital agency portfolio site ("VectorVibe") focused on websites and business building; targets potential clients evaluating the agency.
-- Sections include: hero, projects showcase, "Concept Labs", and "OpsIntegrity Labs" (case-study style work).
+- Sections include: hero, projects showcase, "Concept Labs", "OpsIntegrity Labs" (case-study style work), and a contact section (section 5) with an email link.
 
 ## Brand personality & voice
 
@@ -21,6 +21,7 @@
 
 - Rebuilt the entire site's presentation around the user-supplied reference (black + hot-pink editorial studio aesthetic) while keeping existing project and audit content.
 - Tab title is "VectorVibe | Websites & Business Building"; no other code overrides the document title, so it applies globally.
+- Contact email updated to `vectorvibe101@gmail.com` in section 5 (contact section) and footer, including clickable mailto links; replaces the earlier hello@vectorvibe.in.
 - Spelling quirk: user once wrote "Buisness"; normalized to "Business" — prefer the user's exact spelling if corrected back.
 - Stack per `.bolt/prompt`: Vite + React, JSX, Tailwind, lucide-react, `@/` alias; no extra UI/icon packages added.
 
@@ -29,3 +30,4 @@
 - Assumed the pipe-separated title format is intended site-wide branding; favicon and meta description not yet updated.
 - Whether other branding surfaces (logo, footer, og:title) should match the new name is unconfirmed.
 - Exact pink shade and motion timing are inferred from the reference image; user hasn't confirmed specific values.
+- Whether the new Gmail address should also appear in metadata (e.g. og/email meta) or other pages is unconfirmed.

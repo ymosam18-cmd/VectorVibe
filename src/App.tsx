@@ -388,14 +388,14 @@ function Contact() {
   };
   return (
     <section className="section contact-section" id="contact">
-      <div className="contact-heading"><Eyebrow>05 — Make something matter</Eyebrow><h2>Have a good<br /><span>problem?</span></h2><a href="mailto:hello@vectorvibe.in" className="contact-email">hello@vectorvibe.in <ArrowUpRight size={19} /></a></div>
+      <div className="contact-heading"><Eyebrow>05 — Make something matter</Eyebrow><h2>Have a good<br /><span>problem?</span></h2><a href="mailto:vectorvibe101@gmail.com" className="contact-email">vectorvibe101@gmail.com <ArrowUpRight size={19} /></a></div>
       <form className="audit-form" onSubmit={submit}><p>Tell us where things are stuck. We’ll come back with a clear next step, not a sales deck.</p><label><span>Your name</span><input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Jane Doe" /></label><label><span>Business website</span><input type="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://yourcompany.com" /></label><button className="button button-outline" type="submit">{sent ? <><Check size={16} /> Opening WhatsApp</> : <>Request a free audit <ArrowUpRight size={16} /></>}</button></form>
     </section>
   );
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-top"><BrandMark /><p>Websites &amp; Business Building<br />New Delhi, India</p><div className="footer-socials"><a href="https://github.com/ymosam18-cmd" target="_blank" rel="noreferrer"><Github size={17} /></a><a href="https://www.linkedin.com/in/himanshurathore01/" target="_blank" rel="noreferrer"><Linkedin size={17} /></a><a href="mailto:hello@vectorvibe.in"><Mail size={17} /></a></div></div><div className="footer-bottom"><span>© 2026 VectorVibe</span><span>Built with intention — no templates</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div></footer>;
+  return <footer className="site-footer"><div className="footer-top"><BrandMark /><p>Websites &amp; Business Building<br />New Delhi, India</p><div className="footer-socials"><a href="https://github.com/ymosam18-cmd" target="_blank" rel="noreferrer"><Github size={17} /></a><a href="https://www.linkedin.com/in/himanshurathore01/" target="_blank" rel="noreferrer"><Linkedin size={17} /></a><a href="mailto:vectorvibe101@gmail.com"><Mail size={17} /></a></div></div><div className="footer-bottom"><span>© 2026 VectorVibe</span><span>Built with intention — no templates</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div></footer>;
 }
 
 export default function App() {
